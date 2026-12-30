@@ -21,7 +21,12 @@ function fa(value){return value.toLocaleString('fa-IR')}
 const products = categories.flatMap(({key,title,items},index)=>items.map(([pic,label,weight],i)=>{
   const price = Math.round(weight * (key==='coin'?2580:2970))*10000;
   const discount = (i+index)%4===1 && key!=='coin' ? [4,6,5][index%3] : 0;
-  return {id: '86-'+(101+index*10+i), key, pic, weight, discount,
+  // Sample attributes for browsing the demo catalogue.
+  const fee = (index+i)%5===0 ? 0 : [4,7,12][i%3];
+  const color = key==='coin'?'زرد':['زرد','زرد','رزگلد','سفید'][i%4];
+  const size = ['ring','wedding'].includes(key)?[50,52,54,56,58,60,54,52][i]:
+    ['necklace','bracelet','chain'].includes(key)?(key==='bracelet'?16:40)+i:null;
+  return {fee, color, size, available:i!==6 || key==='coin', karat:18, id: '86-'+(101+index*10+i), key, pic, weight, discount,
     name:(key==='coin'?'سکه پارسیان ':title+' طلا ')+label, price,
     total:Math.round(price*(100-discount)/100000)*1000};
 }));
@@ -31,6 +36,7 @@ const lists = {
   latest: ['جدیدترین محصولات',selectProducts([111,101,121,131,141,152,161,116,104,126,133])],
   popular:['پرفروش‌ترین‌ها',selectProducts([131,124,111,101,141,161,153,134,115])],
   deals: ['تخفیف‌های ویژه',products.filter(p=>p.discount)],
+  free: ['طلای بدون اجرت', products.filter(p=>!p.fee)],
   all: ['همه محصولات',products],
 };
 for(const c of categories){

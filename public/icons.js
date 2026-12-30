@@ -1,4 +1,6 @@
 const paths = {
+ home:'<path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/>',
+ filter:'<path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="17" r="2"/>',
  search:'<circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.1 16.1 5 5"/>',
  close:'<path d="m5 5 14 14M19 5 5 19"/>',
  menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',

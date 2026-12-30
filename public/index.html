@@ -13,7 +13,9 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="icons.js"></script>
   <script defer src="catalog.js"></script>
+  <link rel="stylesheet" href="shop.css">
   <script defer src="app.js"></script>
+  <script defer src="shop.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -32,7 +34,7 @@
       </div>
     </div>
     <div class="wrap mast">
-      <button class="mobile-menu" data-do="menu" aria-label="باز کردن منو"><i data-icon="menu"></i></button>
+      <button class="mobile-menu" data-do="menu" aria-controls="mobile-links" aria-expanded="false" aria-label="باز کردن منو"><i data-icon="menu"></i></button>
       <a class="brand row" href="#top">
         <span class="logo"></span>
         <span class="wordmark">طلا و جواهر ۸۶<small>86 GOLD GALLERY</small></span>
@@ -48,9 +50,11 @@
         <button data-do="cart" aria-label="سبد خرید"><i data-icon="bag"></i><b id="cart-n">۰</b></button>
       </div>
     </div>
+    <div id="mobile-nav" aria-label="میان‌برها" role="navigation"></div>
     <div class="navline">
       <div class="wrap row">
         <nav class="row" aria-label="منوی اصلی">
+          <div class="shop-tabs"><a href="#top">صفحه اصلی</a><a href="#products/all">محصولات</a><a href="#categories">دسته‌بندی‌ها</a><a href="#orders">سفارش‌های من</a><a href="#contact">تماس با ما</a></div>
           <div class="cat-menu">
             <button data-do="cats" aria-expanded="false" aria-controls="dropdown"><i data-icon="grid"></i>دسته‌بندی محصولات<i data-icon="down"></i></button>
             <div id="dropdown" hidden></div>
@@ -58,15 +62,16 @@
           <a href="#latest">جدیدترین‌ها</a>
           <button data-list="popular">پرفروش‌ترین‌ها</button>
           <a href="#deals" class="sale"><i data-icon="percent"></i>تخفیف‌های ویژه</a>
-          <a href="#wedding">حلقه ازدواج</a>
-          <a href="#coin">سکه گرمی</a>
+          <a href="#free">بدون اجرت</a>
+          <a href="#about">درباره ما</a>
           <a href="#magazine">مجله ۸۶</a>
         </nav>
-        <button data-do="contact" class="help"><i data-icon="headset"></i>مشاوره خرید</button>
+        <button data-do="contact" class="help"><i data-icon="headset"></i>تماس با ما</button>
       </div>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
+    <div id="home">
     <section class="hero" aria-roledescription="اسلایدر" aria-label="منتخب گالری طلا و جواهر ۸۶">
       <div class="scenes"></div>
       <div class="decoration" aria-hidden="true"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></div>
@@ -74,7 +79,7 @@
       <button data-step="1" aria-label="بنر بعدی" class="next"><i data-icon="left"></i></button>
       <div class="dots"></div>
     </section>
-    <section id="categories" class="categories wrap">
+    <section id="home-categories" class="categories wrap">
       <h2 class="center-title">دسته‌بندی محصولات</h2>
       <div class="cat-items"></div>
     </section>
@@ -82,38 +87,39 @@
     <aside class="guides wrap" aria-label="راهنمای خرید">
       <button data-article="5"><i data-icon="gem"></i><span>وزن، عیار و قیمت<small>راهنمای بررسی پیش‌فاکتور</small></span></button>
       <button data-do="contact"><i data-icon="headset"></i><span>مشاوره پیش از خرید<small>گفتگو با گالری ۸۶</small></span></button>
-      <button data-do="follow"><i data-icon="bag"></i><span>پیگیری سفارش<small>ارتباط با پشتیبانی گالری</small></span></button>
+      <button data-do="follow"><i data-icon="bag"></i><span>پیگیری سفارش<small>مشاهدهٔ سفارش‌های من</small></span></button>
     </aside>
     <section class="wrap faq" id="faq">
       <h2 class="center-title">سوالات متداول</h2>
       <details><summary>چطور از قیمت و موجودی یک مدل مطمئن شوم؟</summary>
-        <p>مدل را باز کنید و «استعلام از گالری» را بزنید. کد محصول، سایز دلخواه و رنگ طلا را در پیام بفرستید تا گالری وزن دقیق، موجودی و قیمت نهایی را اعلام کند. قیمت‌ها و مدل‌های این نسخه نمونه‌اند.</p></details>
+        <p>وزن و قیمت هر مدل در صفحهٔ محصول و جمع کل در مرحلهٔ مرور سفارش نمایش داده می‌شود. در دمو، کالاها و قیمت‌ها نمونه‌اند و پرداخت شبیه‌سازی می‌شود.</p></details>
       <details><summary>چرا قیمت محصول با نرخ بالای صفحه فرق دارد؟</summary>
         <p>نرخ بالای صفحه مربوط به یک گرم طلای ۱۸ عیار است. برای خرید یک قطعه، وزن خالص طلا، اجرت ساخت، نگین و دیگر هزینه‌های درج‌شده در پیش‌فاکتور را هم بررسی کنید.</p></details>
       <details><summary>چطور سایز انگشترم را پیدا کنم؟</summary>
         <p>انگشتری را که اندازه‌تان است روی خط‌کش بگذارید و قطر داخلی آن را به میلی‌متر اندازه بگیرید. این عدد را همراه با کد مدل برای مشاور گالری بفرستید.</p></details>
       <details><summary>شرایط ارسال و تعویض چیست؟</summary>
-        <p>پیش از تأیید سفارش، شهر مقصد و مدل را به گالری اعلام کنید و درباره هزینه و زمان ارسال، پوشش بیمه و امکان تعویض همان مدل تأیید کتبی بگیرید.</p></details>
+        <p>در مرحلهٔ تکمیل خرید، روش تحویل و هزینهٔ آن را انتخاب کنید. مقررات تعویض هر مدل پیش از فروش واقعی با تأیید گالری درج می‌شود.</p></details>
       <details><summary>پیش از پرداخت چه مواردی را بررسی کنم؟</summary>
-        <p>نام و مشخصات فروشنده، عیار، وزن، اجرت، مبلغ نهایی و شرایط تحویل را در پیش‌فاکتور بررسی کنید. این نسخه از سایت پرداخت اینترنتی ندارد.</p></details>
+        <p>نام و مشخصات فروشنده، عیار، وزن، اجرت، مبلغ نهایی و شرایط تحویل را در پیش‌فاکتور بررسی کنید. نتیجهٔ سفارش آزمایشی را در بخش سفارش‌های من ببینید.</p></details>
     </section>
     <div id="journal"></div>
+    </div>
+    <div class="wrap page" id="page" hidden></div>
   </main>
   <footer>
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a href="#top" class="brand row"><span class="logo"></span><span class="wordmark">طلا و جواهر ۸۶<small>86 GOLD GALLERY</small></span></a>
-        <p>برای استعلام قیمت، سایز و موجودی با گالری در ارتباط باشید.</p>
+        <p><a href="#about">درباره طلا و جواهر ۸۶</a></p>
         <a href="https://www.instagram.com/86.gold/" target="_blank" rel="noopener"><i data-icon="instagram"></i><bdi>86.gold</bdi></a>
       </div>
       <div><h3>دسترسی سریع</h3><button data-list="all">همه محصولات</button><a href="#latest">جدیدترین‌ها</a><a href="#deals">تخفیف‌های ویژه</a><a href="#magazine">مجله ۸۶</a></div>
       <div><h3>خدمات مشتریان</h3><a href="#faq">سوالات متداول</a><button data-article="0">راهنمای سایز</button><button data-do="shipping">ارسال و تعویض</button><button data-do="terms">شرایط استفاده و حریم خصوصی</button></div>
-      <div><h3>ارتباط با گالری</h3><button data-do="contact">تماس با ما</button><a href="https://t.me/goldgallery86" target="_blank" rel="noopener">کانال تلگرام</a><button data-do="address">نشانی گالری</button><button data-do="follow">پیگیری سفارش</button></div>
+      <div><h3>ارتباط با گالری</h3><button data-do="contact">تماس با ما</button><a href="#categories">دسته‌بندی‌ها</a><button data-do="address">نشانی گالری</button><button data-do="follow">پیگیری سفارش</button></div>
       <div class="seal"><i data-icon="gem"></i>جایگاه اینماد</div>
     </div>
-    <div class="wrap copyright row"><span>© طلا و جواهر ۸۶ · نسخهٔ نمایشی، اطلاعات و قیمت محصولات آزمایشی است.</span><a href="#top">بازگشت به بالا<i data-icon="up"></i></a></div>
+    <div class="wrap copyright row"><span>© طلا و جواهر ۸۶ · نسخهٔ نمایشی، اطلاعات و قیمت محصولات آزمایشی است.</span><a href="#up">بازگشت به بالا<i data-icon="up"></i></a></div>
   </footer>
-  <dialog aria-labelledby="modal-title"><div class="modal-head row"><h2 id="modal-title"></h2><button aria-label="بستن" data-do="close"><i data-icon="close"></i></button></div><div class="modal-body"></div></dialog>
-  <div role="status" id="toast"></div>
+  <div id="toast" role="status"></div>
 </body>
 </html>
