@@ -142,12 +142,15 @@ function productPage(p){
   if(p.size)attributes.push(['ring','wedding'].includes(p.key)?['سایز حلقه',fa(p.size)]:['طول',fa(p.size)+' سانتی‌متر']);
   return crumb(p.name,`<a href="#products/${p.key}">${c.title}</a>${icon('left',14)}`)+
     `<div class="detail ${p.key}">
-      <div class="product-photo">${image(p.pic,p.name)}${favorite(p)}</div>
-      <div><h1>${p.name}</h1>
-      ${attributes.map(([label,value])=>`<p>${label}<b>${value}</b></p>`).join('')}
-      ${cost(p)}
-      <p class="note">وزن و قیمت این مدل برای خرید آزمایشی است.</p>
+      <product-gallery data-id="${p.id}"></product-gallery>
+      <div class="item-info"><h1>${p.name}</h1>
+      <div class="buy-line">${cost(p)}
       ${p.available?`<button class="primary" data-add="${p.id}">${icon('bag')}افزودن به سبد خرید</button>`:'<strong>ناموجود</strong>'}
+      </div>
+      <dl class="specs">
+        ${attributes.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+      </dl>
+      <p class="note">وزن و قیمت این مدل برای خرید آزمایشی است.</p>
       <a class="text-btn" href="#products/${p.key}">همه مدل‌های ${c.title} ${icon('arrow',17)}</a>
       </div></div><h2>مدل‌های مشابه</h2><div class="catalog">${lists[p.key][1].filter(x=>x!==p).slice(0,4).map(card).join('')}</div>`;
 }
@@ -331,6 +334,7 @@ function render(){
   params=new URLSearchParams(query);
   if(['search','up','main'].includes(route))route='top';
   closeMenus();
+  $('dialog[open]',page)?.close();
   home.hidden=!['top','faq'].includes(route);
   page.hidden=!home.hidden;
   if(!page.hidden){

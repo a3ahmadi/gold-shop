@@ -196,9 +196,6 @@ footer{background:#f8f6fa;color:#4f4f64;font-size:14px}
 /* Catalogue and cart */
 .catalog,.article-list{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px}
 .article-list{grid-template-columns:repeat(3,1fr)}
-.detail{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:32px;max-width:790px;margin:auto}
-.detail .cost{margin-bottom:14px;font-size:20px}
-.detail p:not(.note){display:flex;justify-content:space-between;border-bottom:1px solid var(--stroke);padding-bottom:10px}
 .text-btn{display:flex;color:var(--blue);font-weight:550;margin-top:15px}
 
 .empty{text-align:center;padding:35px 0}
@@ -320,9 +317,6 @@ textarea{width:100%;border:1px solid var(--stroke);padding:10px;border-radius:12
   footer,.copyright{font-size:12px}
   .copyright{flex-wrap:wrap}
   .catalog,.article-list{grid-template-columns:repeat(2,1fr);gap:17px 11px}
-  .detail{display:block}
-  .detail .product-photo{max-width:230px;margin:0 auto 18px}
-  .detail p:not(.note){margin-bottom:9px}
   .cart-row{flex-wrap:wrap;gap:6px}
   .cart-row>b{width:100%;text-align:left}
   .contact{font-size:13px}
